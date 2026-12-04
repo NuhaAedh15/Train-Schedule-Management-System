@@ -49,6 +49,10 @@ This project was originally developed as a Software Engineering university proje
 | bcrypt | Password hashing |
 | express-session | Session management |
 | dotenv | Environment configuration |
+| Jest | Automated testing framework |
+| Supertest | HTTP integration testing |
+| MongoDB Memory Server | Isolated testing database |
+| GitHub Actions | Continuous integration |
 
 ## System Architecture
 
@@ -140,6 +144,55 @@ The following functionality was manually tested:
 - Dashboard statistics and status indicators.
 - Environment configuration and security improvements.
 - Functional testing and documentation.
+## Automated Testing & Quality Assurance
+
+The project includes automated testing developed as part of
+Software Engineering II.
+
+### Testing Features
+
+- White-box authentication testing
+- Black-box train management testing
+- Role-based access control testing
+- Input validation testing
+- Database error handling
+- Isolated MongoDB testing environment
+- GitHub Actions continuous integration configuration
+
+### Latest Local Test Results
+
+| Metric | Result |
+|---|---|
+| Test Suites | 2/2 Passed |
+| Automated Tests | 11/11 Passed |
+| Failed Tests | 0 |
+| Statement Coverage | 64.63% |
+| Branch Coverage | 100% |
+| Function Coverage | 36.36% |
+| Line Coverage | 63.29% |
+| Reported Dependency Vulnerabilities | 0 |
+
+Coverage metrics apply to the tested modules.
+
+### Run Tests
+
+```bash
+npm test
+```
+
+### Generate Coverage Report
+
+```bash
+npm run test:coverage
+```
+
+### Security Improvements
+
+- Removed hardcoded database credentials from tests
+- Implemented isolated testing with MongoDB Memory Server
+- Updated vulnerable dependencies
+- Reduced npm audit findings from 14 to 0
+- Configured automated testing through GitHub Actions
 
 ## Future Improvements
 
