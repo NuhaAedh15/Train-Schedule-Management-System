@@ -1,0 +1,343 @@
+/* Global Styles */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: #f4f7fb;
+    color: #172b40;
+    line-height: 1.6;
+}
+
+/* Navigation */
+header {
+    background: #0c2038;
+    color: white;
+    padding: 22px 0;
+}
+
+.header-container {
+    max-width: 1400px;
+    margin: auto;
+    padding: 0 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+header h1 {
+    font-size: 24px;
+    margin: 0;
+}
+
+header h1 i {
+    color: #2dd4bf;
+    margin-right: 8px;
+}
+
+nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 15px;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    padding: 10px 18px;
+    border-radius: 8px;
+    transition: 0.2s;
+}
+
+nav ul li a:hover {
+    background: #1e3a50;
+    color: #5eead4;
+}
+
+/* Dashboard */
+#passenger {
+    max-width: 1400px;
+    margin: 35px auto;
+    padding: 20px 5%;
+}
+
+#passenger h2 {
+    color: #0c2038;
+    font-size: 34px;
+    text-align: left;
+    margin: 0 0 8px;
+}
+
+#passenger h2 i {
+    color: #0f766e;
+}
+
+#passenger > p {
+    color: #64748b;
+    margin-bottom: 30px;
+}
+
+/* Cards */
+.card {
+    background: white;
+    padding: 28px;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    box-shadow: 0 5px 20px rgba(15, 23, 42, 0.05);
+    margin-bottom: 25px;
+    overflow-x: auto;
+}
+
+.card h3 {
+    color: #0c2038;
+    font-size: 21px;
+    margin: 0 0 22px;
+}
+
+.card h3 i {
+    color: #0f766e;
+}
+
+/* Tables */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+    font-size: 14px;
+}
+
+table th {
+    background: #0c2038;
+    color: white;
+    padding: 15px;
+    text-align: center;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+table th:first-child {
+    border-radius: 8px 0 0 0;
+}
+
+table th:last-child {
+    border-radius: 0 8px 0 0;
+}
+
+table td {
+    padding: 17px 12px;
+    text-align: center;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+table tbody tr:hover {
+    background: #f0fdfa;
+}
+
+/* Booking Form */
+.card form label {
+    display: block;
+    margin: 16px 0 7px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #334155;
+}
+
+.card form input,
+.card form select {
+    width: 100%;
+    padding: 13px 15px;
+    margin-bottom: 8px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    color: #172b40;
+    transition: 0.2s;
+}
+
+.card form input:focus,
+.card form select:focus {
+    outline: none;
+    border-color: #0f766e;
+    box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+}
+
+.card form input[readonly] {
+    background: #eef2f7;
+}
+
+#price {
+    color: #0f766e;
+    font-size: 22px;
+    font-weight: bold;
+    background: #f0fdfa;
+    border-color: #99d5ce;
+}
+
+/* Buttons */
+.card .btn {
+    display: inline-block;
+    background: #0f766e;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 13px 24px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.card .btn:hover {
+    filter: brightness(0.9);
+    transform: translateY(-1px);
+}
+
+.card .btn:focus-visible {
+    outline: 3px solid #5eead4;
+    outline-offset: 3px;
+}
+
+.card form > .btn {
+    margin-top: 12px;
+}
+
+table form {
+    margin: 0;
+}
+
+table form > .btn {
+    margin: 0 !important;
+    padding: 10px 15px !important;
+    font-size: 12px !important;
+    white-space: nowrap;
+}
+
+/* Status Badges - for the next interface update */
+.status {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.status-confirmed,
+.status-on-time {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.status-cancelled {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.status-delayed {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+/* Footer */
+footer {
+    background: #0c2038;
+    color: #94a3b8;
+    text-align: center;
+    padding: 25px 20px;
+    margin-top: 30px;
+    font-size: 13px;
+}
+
+/* Responsive Design */
+@media (max-width: 700px) {
+    .header-container {
+        justify-content: center;
+        text-align: center;
+    }
+
+    header h1 {
+        font-size: 20px;
+    }
+
+    #passenger {
+        padding: 15px;
+        margin: 15px auto;
+    }
+
+    #passenger h2 {
+        font-size: 26px;
+    }
+
+    .card {
+        padding: 18px;
+    }
+
+    .card h3 {
+        font-size: 18px;
+    }
+}/* Dashboard Statistics */
+.dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: white;
+    padding: 25px;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    box-shadow: 0 5px 20px rgba(15, 23, 42, 0.05);
+    border-left: 4px solid #0f766e;
+}
+
+.stat-card i {
+    font-size: 25px;
+    color: #0f766e;
+}
+
+.stat-card h3 {
+    font-size: 32px;
+    color: #0c2038;
+    margin: 12px 0 4px;
+}
+
+.stat-card p {
+    color: #64748b;
+    font-size: 14px;
+    margin: 0;
+}
+
+.stat-card.confirmed {
+    border-left-color: #16a34a;
+}
+
+.stat-card.confirmed i {
+    color: #16a34a;
+}
+
+.stat-card.cancelled {
+    border-left-color: #dc2626;
+}
+
+.stat-card.cancelled i {
+    color: #dc2626;
+}
+
+@media (max-width: 700px) {
+    .dashboard-stats {
+        grid-template-columns: 1fr;
+    }
+}

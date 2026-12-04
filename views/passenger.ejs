@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Passenger Dashboard - Railway Management System</title>
+    <link rel="stylesheet" href="/styles/passenger.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <header>
+        <div class="header-container">
+            <h1><i class="fas fa-train"></i> Railway Management System</h1>
+            <nav>
+                <ul>
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/user/logout">Logout</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="passenger">
+        <h2><i class="fas fa-user"></i> Passenger Dashboard</h2>
+        <p>View train schedules, book tickets and manage your reservations.</p>
+<div class="dashboard-stats">
+
+    <div class="stat-card">
+        <i class="fas fa-ticket-alt"></i>
+        <h3><%= bookings.length %></h3>
+        <p>Total Bookings</p>
+    </div>
+
+    <div class="stat-card confirmed">
+        <i class="fas fa-check-circle"></i>
+        <h3><%= bookings.filter(b => b.status === 'Confirmed').length %></h3>
+        <p>Confirmed</p>
+    </div>
+
+    <div class="stat-card cancelled">
+        <i class="fas fa-times-circle"></i>
+        <h3><%= bookings.filter(b => b.status === 'Cancelled').length %></h3>
+        <p>Cancelled</p>
+    </div>
+
+</div>
+        <% if (success) { %>
+            <div style="background:#dcfce7; color:#166534; padding:15px; border-radius:8px; margin-bottom:20px;">
+                <i class="fas fa-check-circle"></i>
+                Your booking has been saved successfully!
+            </div>
+        <% } %>
+
+        <div class="card">
+            <h3>Train Schedules</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Train No</th>
+                        <th>Origin</th>
+                        <th>Destination</th>
+                        <th>Departure</th>
+                        <th>Arrival</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% trains.forEach(train => { %>
+                    <tr>
+                        <td><%= train.train_no %></td>
+                        <td><%= train.origin %></td>
+                        <td><%= train.destination %></td>
+                        <td><%= train.departure %></td>
+                        <td><%= train.arrival %></td>
+<td>
+    <span class="status status-<%= train.status.toLowerCase().replace(/\s+/g, '-') %>">
+        <%= train.status %>
+    </span>
+</td>                    </tr>
+                    <% }) %>
+
+                    <% if (trains.length === 0) { %>
+                    <tr>
+                        <td colspan="6">No trains available.</td>
+                    </tr>
+                    <% } %>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="card">
+            <h3>Book a Ticket</h3>
+
+            <form action="/passenger/book" method="POST">
+
+                <label for="train_no">Train Number:</label>
+                <select id="train_no" name="train_no"
+                        onchange="updateTime()" required>
+                    <option value="">Select a train</option>
+
+                    <% trains.filter(train => train.status !== 'Cancelled').forEach(train => { %>
+                    <option value="<%= train.train_no %>"
+                            data-time="<%= train.departure %>">
+                        <%= train.train_no %> -
+                        <%= train.origin %> to
+                        <%= train.destination %>
+                    </option>
+                    <% }) %>
+                </select>
+
+                <label for="date">Travel Date:</label>
+                <input type="date" id="date" name="date" required>
+
+                <label for="time">Departure Time:</label>
+                <input type="time" id="time" name="time" readonly required>
+
+                <label for="seats">Number of Seats:</label>
+                <input type="number" id="seats" name="seats"
+                       min="1" max="10" value="1"
+                       oninput="calculatePrice()" required>
+
+                <label for="price">Estimated Price (SAR):</label>
+                <input type="text" id="price" value="130.00" readonly>
+
+                <button type="submit" class="btn">
+                    Confirm Booking
+                </button>
+            </form>
+        </div>
+
+        <div class="card">
+            <h3><i class="fas fa-ticket-alt"></i> My Bookings</h3>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Train</th>
+                        <th>Origin</th>
+                        <th>Destination</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Seats</th>
+                        <th>Price (SAR)</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <% bookings.forEach(booking => { %>
+                    <tr>
+                        <td><%= booking.train_no %></td>
+                        <td><%= booking.origin %></td>
+                        <td><%= booking.destination %></td>
+                        <td><%= booking.date %></td>
+                        <td><%= booking.time %></td>
+                        <td><%= booking.seats %></td>
+                        <td><%= booking.price.toFixed(2) %></td>
+<td>
+    <span class="status status-<%= booking.status.toLowerCase() %>">
+        <%= booking.status %>
+    </span>
+</td>                        <td>
+    <% if (booking.status === 'Confirmed') { %>
+        <form action="/passenger/cancel/<%= booking._id %>"
+              method="POST"
+              onsubmit="return confirm('Cancel this booking?')">
+            <button type="submit" class="btn"
+                    style="background:#dc2626;">
+                Cancel Booking
+            </button>
+        </form>
+    <% } else { %>
+        Cancelled
+    <% } %>
+</td>
+                    </tr>
+                    <% }) %>
+
+                    <% if (bookings.length === 0) { %>
+                    <tr>
+<td colspan="9">You have no bookings yet.</td>                    </tr>
+                    <% } %>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2025 Railway Management System - Saudi Arabia.</p>
+    </footer>
+
+    <script>
+        function calculatePrice() {
+            const seats = Number(document.getElementById('seats').value);
+            document.getElementById('price').value =
+                (seats * 130).toFixed(2);
+        }
+
+        function updateTime() {
+            const select = document.getElementById('train_no');
+            const option = select.options[select.selectedIndex];
+
+            document.getElementById('time').value =
+                option.dataset.time || '';
+        }
+
+        const today = new Intl.DateTimeFormat('en-CA', {
+            timeZone: 'Asia/Riyadh',
+            year: 'numeric',
+            month: '2-digit',
+            day: '2-digit'
+        }).format(new Date());
+
+        document.getElementById('date').min = today;
+    </script>
+</body>
+</html>

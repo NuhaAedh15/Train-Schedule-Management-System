@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Railway Management System</title>
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #172b40;
+            line-height: 1.6;
+        }
+
+        header {
+            background: #0c2038;
+            color: white;
+            padding: 20px 6%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .logo i {
+            font-size: 32px;
+            color: #2dd4bf;
+        }
+
+        .logo h1 {
+            font-size: 23px;
+        }
+
+        .logo small {
+            display: block;
+            color: #94a3b8;
+            font-size: 11px;
+            letter-spacing: 2px;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #2dd4bf;
+        }
+
+        .login-btn {
+            background: #0f766e;
+            padding: 10px 22px;
+            border-radius: 8px;
+        }
+
+        .hero {
+            min-height: 500px;
+            display: flex;
+            align-items: center;
+            padding: 80px 8%;
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(8, 27, 48, 0.97),
+                    rgba(8, 27, 48, 0.55)
+                ),
+                url('/train.jpg') center/cover no-repeat;
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 700px;
+        }
+
+        .eyebrow {
+            color: #5eead4;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            margin-bottom: 20px;
+        }
+
+        .hero h2 {
+            font-size: clamp(36px, 5vw, 60px);
+            line-height: 1.15;
+            margin-bottom: 24px;
+        }
+
+        .hero p {
+            color: #dbe5ef;
+            font-size: 18px;
+            max-width: 590px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            text-decoration: none;
+            background: #0f766e;
+            color: white;
+            padding: 13px 25px;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .btn:hover {
+            background: #115e59;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #94a3b8;
+            margin-left: 10px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            background: white;
+            padding: 35px 6%;
+            border-bottom: 1px solid #e2e8f0;
+            text-align: center;
+            gap: 20px;
+        }
+
+        .stat h3 {
+            font-size: 30px;
+            color: #0f766e;
+        }
+
+        .stat p {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .section {
+            padding: 70px 6%;
+            max-width: 1500px;
+            margin: auto;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-heading span {
+            color: #0f766e;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .section-heading h2 {
+            font-size: 32px;
+            margin: 10px 0;
+        }
+
+        .section-heading p {
+            color: #64748b;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(230px, 1fr));
+            gap: 24px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            box-shadow: 0 5px 20px rgba(15, 23, 42, 0.04);
+            transition: 0.25s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.09);
+        }
+
+        .icon-box {
+            width: 54px;
+            height: 54px;
+            background: #e0f2f1;
+            color: #0f766e;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 23px;
+            margin-bottom: 20px;
+        }
+
+        .card h3 {
+            font-size: 19px;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .roles-section {
+            background: #eaf0f6;
+        }
+
+        .role-link {
+            color: #0f766e;
+            font-weight: bold;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .role-link:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            background: #0c2038;
+            color: #94a3b8;
+            padding: 30px 6%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+            font-size: 13px;
+        }
+
+        footer strong {
+            color: white;
+        }
+
+        @media (max-width: 600px) {
+            .hero {
+                padding: 60px 6%;
+                min-height: 450px;
+            }
+
+            .btn-outline {
+                margin: 10px 0 0;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .section {
+                padding: 45px 6%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<%
+    const roleRoutes = {
+        'Passenger': '/passenger',
+        'Admin': '/admin',
+        'Station Manager': '/station-manager',
+        'Train Operator': '/train-operator'
+    };
+
+    const dashboard = user
+        ? roleRoutes[user.role]
+        : '/user/login';
+%>
+
+<header>
+    <div class="logo">
+        <i class="fas fa-train"></i>
+        <div>
+            <h1>Railway Management</h1>
+            <small>SAUDI ARABIA</small>
+        </div>
+    </div>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="#features">Features</a>
+        <a href="#portals">Portals</a>
+
+        <% if (user) { %>
+            <a href="<%= dashboard %>">My Dashboard</a>
+
+            <a href="/user/logout" class="login-btn">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </a>
+        <% } else { %>
+            <a href="/user/login" class="login-btn">
+                <i class="fas fa-user"></i> Login
+            </a>
+        <% } %>
+    </nav>
+</header>
+
+<main>
+
+    <section class="hero">
+        <div class="hero-content">
+            <div class="eyebrow">
+                DIGITAL RAILWAY OPERATIONS
+            </div>
+
+            <h2>
+                Connecting journeys.<br>
+                Simplifying operations.
+            </h2>
+
+            <p>
+                An integrated railway management platform
+                for ticket reservations, train scheduling,
+                station operations and role-based administration.
+            </p>
+
+            <a href="<%= dashboard %>" class="btn">
+                <%= user ? 'Open Dashboard' : 'Get Started' %>
+                <i class="fas fa-arrow-right"></i>
+            </a>
+
+            <a href="#features" class="btn btn-outline">
+                Explore Features
+            </a>
+        </div>
+    </section>
+
+    <section class="stats">
+        <div class="stat">
+            <h3>4</h3>
+            <p>Role-Based Portals</p>
+        </div>
+
+        <div class="stat">
+            <h3>MongoDB</h3>
+            <p>Database Integration</p>
+        </div>
+
+        <div class="stat">
+            <h3>Node.js</h3>
+            <p>Backend Architecture</p>
+        </div>
+    </section>
+
+    <section class="section" id="features">
+        <div class="section-heading">
+            <span>CORE FUNCTIONALITY</span>
+            <h2>One integrated platform</h2>
+            <p>
+                Manage essential railway operations
+                through a centralized system.
+            </p>
+        </div>
+
+        <div class="grid">
+
+            <div class="card">
+                <div class="icon-box">
+                    <i class="fas fa-ticket-alt"></i>
+                </div>
+
+                <h3>Ticket Reservations</h3>
+
+                <p>
+                    Book tickets, calculate fares,
+                    view reservation history and
+                    cancel existing bookings.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="icon-box">
+                    <i class="fas fa-clock"></i>
+                </div>
+
+                <h3>Train Scheduling</h3>
+
+                <p>
+                    Access departure and arrival schedules
+                    and monitor recorded train statuses.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="icon-box">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+
+                <h3>Role-Based Access</h3>
+
+                <p>
+                    Separate user permissions,
+                    password hashing and
+                    session-based authentication.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="icon-box">
+                    <i class="fas fa-train"></i>
+                </div>
+
+                <h3>Platform Management</h3>
+
+                <p>
+                    Manage platform assignments,
+                    monitor occupancy and
+                    access operational reports.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <div class="roles-section">
+        <section class="section" id="portals">
+
+            <div class="section-heading">
+                <span>USER PORTALS</span>
+                <h2>Designed for every role</h2>
+                <p>
+                    Dedicated dashboards for passengers
+                    and railway personnel.
+                </p>
+            </div>
+
+            <div class="grid">
+
+                <% const portals = [
+                    {
+                        role: 'Passenger',
+                        icon: 'fa-user',
+                        title: 'Passenger Portal',
+                        desc: 'Browse schedules, reserve tickets and manage bookings.'
+                    },
+                    {
+                        role: 'Admin',
+                        icon: 'fa-user-shield',
+                        title: 'Admin Dashboard',
+                        desc: 'Manage train records and access platform reports.'
+                    },
+                    {
+                        role: 'Station Manager',
+                        icon: 'fa-clipboard-list',
+                        title: 'Station Manager',
+                        desc: 'Manage platforms and station operations.'
+                    },
+                    {
+                        role: 'Train Operator',
+                        icon: 'fa-route',
+                        title: 'Train Operator',
+                        desc: 'Monitor train statuses and manage schedules.'
+                    }
+                ]; %>
+
+                <% portals.forEach(portal => { %>
+
+                    <div class="card">
+                        <div class="icon-box">
+                            <i class="fas <%= portal.icon %>"></i>
+                        </div>
+
+                        <h3><%= portal.title %></h3>
+                        <p><%= portal.desc %></p>
+
+                        <% if (!user) { %>
+                            <a href="/user/login"
+                               class="role-link">
+                                Login to access &rarr;
+                            </a>
+                        <% } else if (user.role === portal.role) { %>
+                            <a href="<%= roleRoutes[portal.role] %>"
+                               class="role-link">
+                                Open dashboard &rarr;
+                            </a>
+                        <% } else { %>
+                            <p style="font-size:12px;">
+                                <i class="fas fa-lock"></i>
+                                Restricted access
+                            </p>
+                        <% } %>
+                    </div>
+
+                <% }); %>
+
+            </div>
+        </section>
+    </div>
+
+</main>
+
+<footer>
+    <div>
+        <strong>Railway Management System</strong>
+        <p>Software Engineering Academic Project</p>
+    </div>
+
+    <div>
+        Node.js &bull; Express.js &bull; MongoDB &bull; EJS
+    </div>
+
+    <div>© 2025 Railway Management System</div>
+</footer>
+
+</body>
+</html>
